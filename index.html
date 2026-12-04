@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Scope 免費小工具</title>
+<meta name="description" content="四個完全免費、不放廣告、不收集多餘資料的小工具：幸運草記帳、LifeScope 退休試算、Thescope 投資紀律提醒、Trascope 歷史回測。">
+<link rel="canonical" href="https://sjjcoder.github.io/">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="site-name" href="index.html"><img src="assets/icon.svg" alt="" width="32" height="32">Scope 免費小工具</a>
+    <nav aria-label="網站導覽">
+      <ul class="nav-list">
+        <li><a href="index.html" aria-current="page">首頁</a></li>
+        <li><a href="guide.html">使用說明</a></li>
+        <li><a href="privacy.html">隱私權</a></li>
+        <li><a href="about.html">關於</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="hero">
+      <h1>四個完全免費、不放廣告、不收集多餘資料的小工具</h1>
+      <p class="lead">不用付錢。已上線的工具，卡片上都有三個步驟，照著做就能開始。</p>
+    </div>
+
+    <!-- 工具卡的按鈕一律用 btn-secondary：易讀標準 §2「每頁只有一個最主要的按鈕」，四張卡不各放一顆主要按鈕。 -->
+    <ul class="tool-grid" aria-label="四個工具">
+
+      <!-- 1. 幸運草記帳（family.json: recscope） -->
+      <li>
+        <article class="tool-card" aria-labelledby="card-recscope">
+          <p class="tool-kind">網站</p>
+          <h2 id="card-recscope">幸運草記帳</h2>
+          <p class="tool-oneline">親友一起記帳，自動算出誰該還誰多少。</p>
+          <p class="tool-for"><strong>適合：</strong>一起出遊、同住、家庭共同開銷，想算清楚每個人該出多少的人。</p>
+          <h3>三步驟開始</h3>
+          <ol class="steps" role="list">
+            <li>點下方按鈕打開幸運草記帳。</li>
+            <li>第一次用，按「還沒有帳號？建立帳號」，設定帳號和密碼。不用 Email。</li>
+            <li>按「建立帳本」，再用「邀請帳號」找親友一起記。</li>
+          </ol>
+          <p class="tool-action"><a class="btn btn-secondary" href="https://recscope.vercel.app/" rel="noopener">打開幸運草記帳</a></p>
+        </article>
+      </li>
+
+      <!-- 2. LifeScope 退休試算（family.json: lifescope） -->
+      <li>
+        <article class="tool-card" aria-labelledby="card-lifescope">
+          <p class="tool-kind">網站</p>
+          <h2 id="card-lifescope">LifeScope 退休試算</h2>
+          <p class="tool-oneline">退休金夠不夠用？一次試算 1,000 種未來。</p>
+          <p class="tool-for"><strong>適合：</strong>想知道自己幾歲能退休、每月要存多少的人。</p>
+          <h3>三步驟開始</h3>
+          <ol class="steps" role="list">
+            <li>點下方按鈕打開 LifeScope。</li>
+            <li>按「免費開始沙盤推演」，填入收入、支出和存款。</li>
+            <li>看圖表。想知道錢會不會提早用完，使用說明有完整步驟。</li>
+          </ol>
+          <p class="tool-action"><a class="btn btn-secondary" href="https://lifescope-three.vercel.app/" rel="noopener">打開 LifeScope</a></p>
+        </article>
+      </li>
+
+      <!-- 3. Thescope 投資紀律提醒（family.json: thescope） -->
+      <li>
+        <article class="tool-card" aria-labelledby="card-thescope">
+          <p class="tool-kind">LINE 官方帳號</p>
+          <h2 id="card-thescope">Thescope 投資紀律提醒</h2>
+          <p class="tool-oneline">記下你當初買的理由，大跌時提醒你回頭看，不給買賣建議。</p>
+          <p class="tool-for"><strong>適合：</strong>長期投資、容易被短期漲跌影響情緒的人。</p>
+          <h3>三步驟開始</h3>
+          <ol class="steps" role="list">
+            <li>點下方按鈕打開 LINE，按「加入」成為好友。</li>
+            <li>在聊天室輸入「追蹤」，按一下空白鍵，再打股票代號。</li>
+            <li>代號後面再按一下空白鍵，寫下你當初買的理由。</li>
+          </ol>
+          <p class="tool-action"><a class="btn btn-secondary" href="https://line.me/R/ti/p/@534silxe" rel="noopener">加入 LINE 好友</a></p>
+        </article>
+      </li>
+
+      <!-- 4. Trascope 歷史回測（family.json: trascope）
+           url 目前是空字串：只顯示「準備中」，不放連結，也不列步驟（畫面還沒有真的按鈕名稱可以寫）。
+           上線後：拿掉標題旁的「準備中」；在「適合」下方加回 <h3>三步驟開始</h3> 與三步驟（寫畫面上真的按鈕名稱）；
+           把下方 <p class="soon"> 換成
+           <p class="tool-action"><a class="btn btn-secondary" href="正式網址" rel="noopener">打開 Trascope</a></p>。 -->
+      <li>
+        <article class="tool-card" aria-labelledby="card-trascope">
+          <p class="tool-kind">網站</p>
+          <h2 id="card-trascope">Trascope 歷史回測<span class="badge">準備中</span></h2>
+          <p class="tool-oneline">用過去的資料試算你的投資規則，不預測未來、不推薦個股。</p>
+          <p class="tool-for"><strong>適合：</strong>想驗證定期定額或簡單規則在過去表現如何的人。</p>
+          <p class="soon">準備中，還不能打開</p>
+        </article>
+      </li>
+
+    </ul>
+
+    <section class="home-more prose" aria-labelledby="more-title">
+      <h2 id="more-title">第一次用？</h2>
+      <p>這裡有一份大字版的說明。每一步都有寫要按哪個按鈕。</p>
+      <p><a class="btn btn-secondary" href="guide.html">看使用說明（大字版）</a></p>
+      <p>想知道資料怎麼處理，可以看這裡：</p>
+      <ul class="link-list">
+        <li><a href="privacy.html">隱私權說明</a></li>
+        <li><a href="about.html">關於與免責聲明</a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>本站與四個工具都由個人業餘製作，完全非營利。</p>
+    <p>所有工具只做客觀試算與整理，不構成投資建議。</p>
+    <ul class="footer-links">
+      <li><a href="about.html">關於與免責聲明</a></li>
+      <li><a href="privacy.html">隱私權說明</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

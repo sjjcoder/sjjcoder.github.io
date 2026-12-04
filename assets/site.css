@@ -1,0 +1,770 @@
+/*
+ * Scope 免費小工具：全站唯一樣式表。
+ * 規範：docs/易讀標準.md（字級、對比、按鈕大小、焦點框、減少動態）。
+ * 注意：頁面 CSP 是 style-src 'self'，HTML 裡不能寫 style 屬性或 <style>，樣式一律放這裡。
+ *
+ * 字級：html 用百分比，尊重使用者在瀏覽器設定的字級。
+ *   桌機 112.5% → 1rem = 18px；手機（≤ 480px）106.25% → 1rem = 17px。
+ *   全站最小字 0.9rem（桌機 16.2px／手機 15.3px），符合「任何文字 ≥ 14px、次要文字 ≥ 15px」。
+ * 顏色：只用下面的色票；每組文字／背景的對比值記在 README.md，改色後要重算。
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* 淺色（預設） */
+  --bg: #f7f6f2;              /* 頁面底色 */
+  --surface: #ffffff;         /* 卡片、頁首 */
+  --surface-2: #eeede8;       /* 頁尾 */
+  --text: #1c1f23;            /* 內文 */
+  --text-2: #454c56;          /* 次要文字 */
+  --line: #6f7781;            /* 互動元件的框線（非文字，需 ≥ 3:1） */
+  --line-soft: #d5d6d2;       /* 裝飾用分隔線 */
+  --link: #0a4f9e;
+  --link-hover: #073a75;
+  --primary-bg: #0a4f9e;      /* 主要按鈕 */
+  --primary-bg-hover: #073a75;
+  --primary-text: #ffffff;
+  --secondary-hover-bg: #e7eef8;
+  --current-bg: #e3ebf6;      /* 導覽列目前頁面 */
+  --badge-bg: #fff0c2;
+  --badge-text: #5a3b00;
+  --note-bg: #fff5d6;         /* 提醒框 */
+  --note-line: #a86f00;
+  --soon-bg: #eceef1;         /* 「準備中」框 */
+  --soon-text: #3a414b;
+  --code-bg: #eef1f5;         /* 按鍵、指令 */
+  --step-bg: #0a4f9e;         /* 步驟編號圓圈 */
+  --step-text: #ffffff;
+  --focus: #c2410c;           /* 焦點框（非文字，需 ≥ 3:1） */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111315;
+    --surface: #1a1d21;
+    --surface-2: #202328;
+    --text: #eef0f2;
+    --text-2: #c4cad2;
+    --line: #8a929d;
+    --line-soft: #343941;
+    --link: #93c5fd;
+    --link-hover: #bfdbfe;
+    --primary-bg: #93c5fd;
+    --primary-bg-hover: #bfdbfe;
+    --primary-text: #0b1622;
+    --secondary-hover-bg: #1f2a38;
+    --current-bg: #243041;
+    --badge-bg: #3b2f0c;
+    --badge-text: #fde49a;
+    --note-bg: #2a2410;
+    --note-line: #d4a017;
+    --soon-bg: #262a30;
+    --soon-text: #d5dae0;
+    --code-bg: #262a30;
+    --step-bg: #93c5fd;
+    --step-text: #0b1622;
+    --focus: #fdba74;
+  }
+}
+
+/* ---------- 基本 ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 112.5%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 106.25%;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+  overflow-wrap: break-word;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.35;
+  margin: 0 0 0.6em;
+}
+
+h1 {
+  font-size: 1.9rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.65rem;
+  }
+
+  h2 {
+    font-size: 1.35rem;
+  }
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 1em;
+}
+
+ul,
+ol {
+  padding-left: 1.4em;
+}
+
+li + li {
+  margin-top: 0.35em;
+}
+
+strong {
+  font-weight: 700;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--link-hover);
+  text-decoration-thickness: 2px;
+}
+
+/* 焦點框：粗、亮、和背景分開 */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 0.3rem;
+}
+
+kbd,
+.cmd {
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  padding: 0 0.4em;
+  white-space: nowrap;
+}
+
+.cmd {
+  white-space: normal;   /* 指令可能較長，窄螢幕要能換行 */
+}
+
+/* ---------- 版面 ---------- */
+
+.wrap {
+  width: 100%;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.prose {
+  max-width: 44rem;
+}
+
+.page-main {
+  padding-top: 2rem;
+  padding-bottom: 2.5rem;
+}
+
+.lead {
+  font-size: 1.15rem;
+}
+
+.muted {
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+
+section + section {
+  margin-top: 2.5rem;
+}
+
+/* ---------- 跳到主要內容 ---------- */
+
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -20rem;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem;
+  background: var(--primary-bg);
+  color: var(--primary-text);
+  font-weight: 700;
+  border-radius: 0.5rem;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+  color: var(--primary-text);
+}
+
+/* ---------- 頁首 ---------- */
+
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.site-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-name:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.site-name img {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list li + li {
+  margin-top: 0;
+}
+
+.nav-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0 0.8rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+}
+
+.nav-list a[aria-current="page"] {
+  background: var(--current-bg);
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 800;
+}
+
+/* ---------- 頁尾 ---------- */
+
+.site-footer {
+  margin-top: 3rem;
+  background: var(--surface-2);
+  border-top: 1px solid var(--line-soft);
+  color: var(--text-2);
+  font-size: 0.9rem;
+  padding: 1.5rem 0 1.25rem;
+}
+
+.site-footer p {
+  margin-bottom: 0.5em;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+
+.footer-links li + li {
+  margin-top: 0;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  font-weight: 700;
+}
+
+/* ---------- 按鈕 ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;       /* 桌機 54px／手機 51px，≥ 48px */
+  min-width: 2.75rem;
+  padding: 0.55rem 1.25rem;
+  border: 2px solid transparent;
+  border-radius: 0.6rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere; /* 只放大文字（系統字級 200%）時，長英文字也能斷行，不撐破按鈕 */
+}
+
+.btn:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.btn-primary {
+  background: var(--primary-bg);
+  color: var(--primary-text);
+}
+
+.btn-primary:hover {
+  background: var(--primary-bg-hover);
+  color: var(--primary-text);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--link);
+  border-color: var(--link);
+}
+
+.btn-secondary:hover {
+  background: var(--secondary-hover-bg);
+  color: var(--link-hover);
+  border-color: var(--link-hover);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+}
+
+.btn-row > .btn {
+  max-width: 100%;
+}
+
+/* ---------- 首頁 ---------- */
+
+.hero {
+  padding: 2rem 0 1.5rem;
+}
+
+.hero h1 {
+  max-width: 48rem;
+}
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tool-grid > li + li {
+  margin-top: 0;
+}
+
+.tool-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.4rem 1.25rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: 0.9rem;
+}
+
+.tool-card h2 {
+  margin-bottom: 0.4em;
+}
+
+.tool-kind {
+  margin: 0 0 0.35rem;
+  color: var(--text-2);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.tool-oneline {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.tool-for {
+  color: var(--text-2);
+}
+
+.tool-card h3 {
+  font-size: 1.1rem;
+  margin-top: 0.4rem;
+}
+
+.tool-action {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.tool-action .btn {
+  width: 100%;
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0 0.6rem;
+  border-radius: 999px;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.7;
+  vertical-align: middle;
+  white-space: nowrap;    /* 「準備中」不可被擠成兩行或一行一個字 */
+}
+
+.soon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  margin: 0;
+  padding: 0.55rem 1rem;
+  border: 2px dashed var(--line);
+  border-radius: 0.6rem;
+  background: var(--soon-bg);
+  color: var(--soon-text);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.tool-card .soon {
+  margin-top: auto;       /* 和其他卡片的按鈕一樣貼齊卡片底部 */
+}
+
+.home-more {
+  margin-top: 2.5rem;
+}
+
+/* ---------- 編號步驟（CSS 圓圈數字） ---------- */
+
+.steps {
+  list-style: none;
+  counter-reset: step;
+  margin: 0 0 1.25rem;
+  padding: 0;
+}
+
+.steps > li {
+  counter-increment: step;
+  position: relative;
+  min-height: 2.1rem;
+  padding-left: 2.85rem;
+}
+
+.steps > li + li {
+  margin-top: 0.75rem;
+}
+
+.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  background: var(--step-bg);
+  color: var(--step-text);
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* ---------- 使用說明（大字版） ---------- */
+
+.page-guide .page-main {
+  font-size: 1.12rem;     /* 桌機約 20px／手機約 19px */
+}
+
+.page-guide .steps > li {
+  min-height: 2.3rem;
+  padding-left: 3.1rem;
+}
+
+.page-guide .steps > li + li {
+  margin-top: 1rem;
+}
+
+.page-guide .steps > li::before {
+  width: 2.3rem;
+  height: 2.3rem;
+}
+
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+.toc li + li {
+  margin-top: 0;
+}
+
+.toc a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  font-weight: 700;
+}
+
+.guide-section {
+  padding: 1.5rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: 0.9rem;
+}
+
+.guide-section + .guide-section {
+  margin-top: 1.5rem;
+}
+
+.section-title {
+  display: flex;
+  flex-wrap: wrap;         /* 字放很大時，標題文字整段換到圖示下面 */
+  align-items: center;
+  gap: 0.75rem;
+  overflow-wrap: anywhere; /* 只放大文字時，產品英文名也能斷行，不需要左右捲動 */
+}
+
+/* 標題文字（含「準備中」badge）一律包在 <span class="title-text">：
+   badge 才不會變成獨立的 flex 項目被壓扁；放得下約 6 個字寬才和圖示同一行。 */
+.title-text {
+  flex: 1 1 6em;
+  min-width: 0;
+}
+
+.icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  color: var(--link);
+}
+
+.icon-sm {
+  width: 1.6rem;
+  height: 1.6rem;
+  flex: none;
+  color: var(--link);
+  vertical-align: middle;
+}
+
+.tip {
+  margin: 1.25rem 0 0;
+  padding: 0.9rem 1rem;
+  background: var(--note-bg);
+  color: var(--text);
+  border-left: 0.35rem solid var(--note-line);
+  border-radius: 0.4rem;
+}
+
+.tip p:last-child,
+.tip ul:last-child,
+.tip ol:last-child {
+  margin-bottom: 0;
+}
+
+.faq h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.faq h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.05em;
+  margin: 1.25rem 0 0.4rem;
+}
+
+/* ---------- 隱私權、關於 ---------- */
+
+.note {
+  margin: 0 0 1.5rem;
+  padding: 0.9rem 1rem;
+  background: var(--note-bg);
+  color: var(--text);
+  border-left: 0.35rem solid var(--note-line);
+  border-radius: 0.4rem;
+}
+
+.note p:last-child {
+  margin-bottom: 0;
+}
+
+.link-list {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+.link-list li + li {
+  margin-top: 0.5rem;
+}
+
+.link-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  font-weight: 700;
+}
+
+.updated {
+  margin-top: 2rem;
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+
+/* ---------- 動態：只在使用者沒有要求減少動態時才有 ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  a,
+  .btn {
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- 列印（例如把使用說明印給家人） ---------- */
+
+@media print {
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #ffffff;
+    --text: #000000;
+    --text-2: #000000;
+    --link: #000000;
+    --primary-bg: #ffffff;
+    --primary-text: #000000;
+    --step-bg: #ffffff;
+    --step-text: #000000;
+    --note-bg: #ffffff;
+    --soon-bg: #ffffff;
+    --soon-text: #000000;
+  }
+
+  .btn,
+  .steps > li::before {
+    border: 2px solid #000000;
+  }
+
+  .skip-link,
+  .site-header nav,
+  .toc {
+    display: none;
+  }
+
+  .guide-section,
+  .tool-card {
+    border: 1px solid #000000;
+    break-inside: avoid;
+  }
+
+  a[href^="https"]::after {
+    content: "（" attr(href) "）";
+    font-weight: 400;
+  }
+}

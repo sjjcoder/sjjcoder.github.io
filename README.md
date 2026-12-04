@@ -1,0 +1,175 @@
+# Scope 免費小工具（入口網站）
+
+網址：https://sjjcoder.github.io/
+
+## 這個網站做什麼
+
+讓所有年齡層（包含長輩）一眼看懂四個免費工具，知道怎麼開始，並互相引流：
+
+| 順序 | 工具 | 形式 | 網址 |
+|---|---|---|---|
+| 1 | 幸運草記帳 | 網站 | https://recscope.vercel.app/ |
+| 2 | LifeScope 退休試算 | 網站 | https://lifescope-three.vercel.app/ |
+| 3 | Thescope 投資紀律提醒 | LINE 官方帳號 | https://line.me/R/ti/p/@534silxe |
+| 4 | Trascope 歷史回測 | 網站 | 準備中（尚無網址） |
+
+這是 GitHub Pages 的「使用者網站」。純靜態：**零 JavaScript、不用 cookie、不做分析、不載入任何外部資源**。
+
+## 檔案
+
+| 檔案 | 用途 |
+|---|---|
+| `index.html` | 首頁：一句話說明＋四張工具卡（含三步驟與大按鈕） |
+| `guide.html` | 給家人的使用說明（大字版）＋常見問題 |
+| `privacy.html` | 隱私權說明；**Thescope 的完整隱私權說明也放這裡**（它沒有自己的網站） |
+| `about.html` | 開發者聲明、免責聲明、聯絡方式 |
+| `404.html` | 找不到頁面（可能出現在任何網址下，所以裡面一律用 `/` 開頭的路徑） |
+| `assets/site.css` | 全站唯一樣式表 |
+| `assets/icon.svg` | 放大鏡圖示（favicon、頁首站名旁） |
+| `robots.txt`、`sitemap.xml` | 給搜尋引擎 |
+| `.nojekyll` | 讓 GitHub Pages 不跑 Jekyll，檔案原樣發布 |
+| `docs/易讀標準.md` | **必須遵守的易讀規範**與白話詞彙對照表（四個工具共用） |
+| `docs/family.json` | 四個工具的名稱、一句話介紹、適合誰、網址（共同名單） |
+
+不要在這個 repo 建立 `htmlscope/` 資料夾：`/htmlscope/` 已經是另一個既有專案網站的網址，路徑會衝突。
+
+## 寫內容的規則
+
+- 先讀 `docs/易讀標準.md`。重點：先講結論；一句不超過 40 字；專業詞第一次出現要附白話（見對照表）。
+- 首頁「三步驟」第一步一定是「點下方按鈕打開」，後面的步驟要寫**工具畫面上真的按鈕名稱**。工具改了按鈕名稱，這裡也要改。
+- 工具介紹只描述工具本身。不寫「推薦你投資」「穩賺」之類字眼，不舉任何具名股票或基金當例子。
+- 不提個人身分或工作。
+- 用「開發者」或「本站」，不用「我們」（這是個人業餘作品，不是團隊或組織）。
+- 外部連結加 `rel="noopener"`，不加任何追蹤參數（例如 `utm_`）。
+
+## 技術規則
+
+- 每頁 `<head>` 都有同一行 CSP：
+  `default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'`
+  - 因為 `style-src 'self'`，**HTML 裡不能寫 `style="..."` 或 `<style>`**，樣式一律寫進 `assets/site.css`。
+  - inline SVG 圖示只用 `fill`、`stroke` 等屬性上色（`currentColor`），不要用 `style`。
+- 每頁都要有：`lang="zh-Hant-TW"`、charset、viewport（不要鎖縮放）、CSP、referrer、title、description、canonical，以及共用的頁首（站名＋四個頁面導覽）與頁尾（非營利一句＋免責一句＋關於／隱私權連結）。改頁首或頁尾時，**五個 HTML 都要一起改**。
+- 字級用 `rem`，`html` 用百分比（桌機 1rem = 18px，手機 17px），尊重使用者的瀏覽器字級設定。全站最小字 0.9rem。
+- 可點的東西至少 44×44px，彼此間距至少 8px；主要按鈕至少 48px 高。
+- 每頁最多一顆 `btn-primary`（易讀標準第 2 節）。工具卡的「打開」按鈕一律用 `btn-secondary`。
+- `guide.html` 的章節標題（`.section-title`，flex 版面）：標題文字一律包在 `<span class="title-text">` 裡，`<span class="badge">` 也放在這個 span 裡面，否則手機上「準備中」會被壓成直排。
+- 有 `prefers-color-scheme: dark` 深色版、`prefers-reduced-motion` 時不做動畫。
+
+## 怎麼更新
+
+### 工具資料（`docs/family.json` 改了之後）
+
+這個網站**不會在執行時讀 family.json**（零 JavaScript），內容是手動同步的靜態副本。family.json 改了以後：
+
+1. `index.html`：改對應工具卡的名稱、一句話介紹、適合誰、按鈕網址。卡片順序固定：幸運草記帳、LifeScope、Thescope、Trascope。
+2. `guide.html`：改對應章節的介紹與按鈕網址。
+3. `privacy.html`：若網址或資料處理方式改了，一起改，並更新頁尾的「最後更新」日期。
+4. `sitemap.xml`：把有改的頁面的 `<lastmod>` 改成當天日期。
+
+### Trascope 上線時
+
+family.json 的 Trascope `url` 目前是空字串，所以網站只顯示「準備中」、不放連結。填入正式網址後：
+
+1. `index.html` 的 Trascope 卡：把 `<p class="soon">準備中，還不能打開</p>` 換成
+   `<p class="tool-action"><a class="btn btn-secondary" href="正式網址" rel="noopener">打開 Trascope</a></p>`，
+   拿掉標題旁的 `<span class="badge">準備中</span>`，在「適合」下方加回小標「三步驟開始」與三步驟（寫畫面上真的按鈕名稱）。
+   上線前不列步驟，因為還沒有真的按鈕名稱可以寫。
+2. `guide.html` 的 Trascope 章節：拿掉「準備中」，補上編號步驟與按鈕（參考其他章節）。
+3. `privacy.html`：補一節 Trascope 的資料處理說明，並把開頭的「已上線的三個工具」改成「四個工具」。
+4. `index.html` 開頭的「已上線的工具，卡片上都有三個步驟」可改回「每張卡片都有三個步驟」。
+
+### Thescope 新版上線時
+
+1. **先確認**新版已做好並實際測過：封鎖或刪除好友（unfollow）後 30 天內，刪除隱私權頁「Thescope 蒐集哪些資料」列出的所有資料與週報。還沒做好就不要填上線日，隱私權頁的承諾會沒有程式支撐。
+2. `privacy.html` 找 `<!-- TODO: 上線日`，把「（上線日待公告）」換成實際日期。
+3. 核對 `guide.html` 的 Thescope 指令（追蹤、我的清單、使用指南、100 字上限）與「大跌」門檻（台股個股單日跌 4% 以上）是否和新版一致。
+4. 核對 `privacy.html` 的處理者（LINE、AWS、Google Gemini、Serper、Tavily）與「用來做什麼」是否和新版一致。
+
+### LifeScope 新版上線時（1,000 次試算改在瀏覽器裡跑）
+
+1. `privacy.html` 的 LifeScope 段：找「同步：LifeScope」註解，把「數字會送到雲端計算」那一項改成「也在你的手機或電腦裡完成，不會上傳」。
+2. `guide.html` 的 LifeScope 段：同一個註解下的兩段一起改。
+
+## 本機預覽
+
+```
+python -m http.server 8000
+```
+
+然後打開 http://localhost:8000/ 。（直接雙擊 HTML 檔，部分預覽工具會擋掉樣式表。）
+
+## 發布前檢查
+
+1. 沒有 JavaScript：`grep -ril "<script" *.html assets/` 不應有結果。
+2. 沒有 inline 樣式：`grep -rnE "style=|<style" *.html` 不應有結果。
+3. 外部網址只有允許的：`grep -rio "https\?://[^\"' <]*" *.html assets/` 只應出現四個工具網址、兩個工具的隱私權頁、GitHub Issues、本站 canonical；另外 `icon.svg` 的 `xmlns` 與 CSS 列印規則的 `a[href^="https"]` 不是對外請求。
+4. 所有內部連結都指向存在的檔案。
+5. 手機 375px 寬、瀏覽器放大 200% 都不需要左右捲動。
+6. 改過顏色就重算下面的對比表（WCAG 公式），每組都要 ≥ 4.5:1（非文字 ≥ 3:1）。
+7. Lighthouse 無障礙 ≥ 95（易讀標準第 5 節）。
+
+## 顏色對比（`assets/site.css`）
+
+### 淺色（預設）
+
+| 用途 | 文字色 | 背景色 | 對比 |
+|---|---|---|---|
+| 內文／頁面底色 | `--text` #1c1f23 | `--bg` #f7f6f2 | 15.30:1 |
+| 內文／卡片、頁首 | `--text` #1c1f23 | `--surface` #ffffff | 16.54:1 |
+| 內文／頁尾 | `--text` #1c1f23 | `--surface-2` #eeede8 | 14.11:1 |
+| 次要文字／頁面底色 | `--text-2` #454c56 | `--bg` #f7f6f2 | 8.02:1 |
+| 次要文字／卡片 | `--text-2` #454c56 | `--surface` #ffffff | 8.67:1 |
+| 頁尾文字／頁尾 | `--text-2` #454c56 | `--surface-2` #eeede8 | 7.40:1 |
+| 連結／頁面底色 | `--link` #0a4f9e | `--bg` #f7f6f2 | 7.40:1 |
+| 連結、次要按鈕文字／卡片 | `--link` #0a4f9e | `--surface` #ffffff | 8.00:1 |
+| 頁尾連結／頁尾 | `--link` #0a4f9e | `--surface-2` #eeede8 | 6.82:1 |
+| 連結／提醒框 | `--link` #0a4f9e | `--note-bg` #fff5d6 | 7.35:1 |
+| 連結滑過／頁面底色 | `--link-hover` #073a75 | `--bg` #f7f6f2 | 10.38:1 |
+| 連結滑過／卡片 | `--link-hover` #073a75 | `--surface` #ffffff | 11.22:1 |
+| 頁尾連結滑過／頁尾 | `--link-hover` #073a75 | `--surface-2` #eeede8 | 9.57:1 |
+| 次要按鈕滑過 | `--link-hover` #073a75 | `--secondary-hover-bg` #e7eef8 | 9.61:1 |
+| 主要按鈕、跳到主要內容 | `--primary-text` #ffffff | `--primary-bg` #0a4f9e | 8.00:1 |
+| 主要按鈕滑過 | `--primary-text` #ffffff | `--primary-bg-hover` #073a75 | 11.22:1 |
+| 導覽列目前頁面 | `--text` #1c1f23 | `--current-bg` #e3ebf6 | 13.77:1 |
+| 「準備中」標籤 | `--badge-text` #5a3b00 | `--badge-bg` #fff0c2 | 8.98:1 |
+| 提醒框文字 | `--text` #1c1f23 | `--note-bg` #fff5d6 | 15.19:1 |
+| 「準備中，還不能打開」框 | `--soon-text` #3a414b | `--soon-bg` #eceef1 | 8.87:1 |
+| 按鍵、指令文字 | `--text` #1c1f23 | `--code-bg` #eef1f5 | 14.60:1 |
+| 步驟編號圓圈 | `--step-text` #ffffff | `--step-bg` #0a4f9e | 8.00:1 |
+| 焦點框（非文字）／頁面底色 | `--focus` #c2410c | `--bg` #f7f6f2 | 4.79:1 |
+| 焦點框（非文字）／卡片 | `--focus` #c2410c | `--surface` #ffffff | 5.18:1 |
+| 焦點框（非文字）／頁尾 | `--focus` #c2410c | `--surface-2` #eeede8 | 4.42:1 |
+| 「準備中」虛線框（非文字） | `--line` #6f7781 | `--soon-bg` #eceef1 | 3.90:1 |
+
+### 深色（`prefers-color-scheme: dark`）
+
+| 用途 | 文字色 | 背景色 | 對比 |
+|---|---|---|---|
+| 內文／頁面底色 | `--text` #eef0f2 | `--bg` #111315 | 16.30:1 |
+| 內文／卡片、頁首 | `--text` #eef0f2 | `--surface` #1a1d21 | 14.80:1 |
+| 內文／頁尾 | `--text` #eef0f2 | `--surface-2` #202328 | 13.80:1 |
+| 次要文字／頁面底色 | `--text-2` #c4cad2 | `--bg` #111315 | 11.28:1 |
+| 次要文字／卡片 | `--text-2` #c4cad2 | `--surface` #1a1d21 | 10.25:1 |
+| 頁尾文字／頁尾 | `--text-2` #c4cad2 | `--surface-2` #202328 | 9.55:1 |
+| 連結／頁面底色 | `--link` #93c5fd | `--bg` #111315 | 10.33:1 |
+| 連結、次要按鈕文字／卡片 | `--link` #93c5fd | `--surface` #1a1d21 | 9.38:1 |
+| 頁尾連結／頁尾 | `--link` #93c5fd | `--surface-2` #202328 | 8.74:1 |
+| 連結／提醒框 | `--link` #93c5fd | `--note-bg` #2a2410 | 8.57:1 |
+| 連結滑過／頁面底色 | `--link-hover` #bfdbfe | `--bg` #111315 | 13.10:1 |
+| 連結滑過／卡片 | `--link-hover` #bfdbfe | `--surface` #1a1d21 | 11.90:1 |
+| 頁尾連結滑過／頁尾 | `--link-hover` #bfdbfe | `--surface-2` #202328 | 11.09:1 |
+| 次要按鈕滑過 | `--link-hover` #bfdbfe | `--secondary-hover-bg` #1f2a38 | 10.22:1 |
+| 主要按鈕、跳到主要內容 | `--primary-text` #0b1622 | `--primary-bg` #93c5fd | 10.11:1 |
+| 主要按鈕滑過 | `--primary-text` #0b1622 | `--primary-bg-hover` #bfdbfe | 12.83:1 |
+| 導覽列目前頁面 | `--text` #eef0f2 | `--current-bg` #243041 | 11.68:1 |
+| 「準備中」標籤 | `--badge-text` #fde49a | `--badge-bg` #3b2f0c | 10.48:1 |
+| 提醒框文字 | `--text` #eef0f2 | `--note-bg` #2a2410 | 13.53:1 |
+| 「準備中，還不能打開」框 | `--soon-text` #d5dae0 | `--soon-bg` #262a30 | 10.26:1 |
+| 按鍵、指令文字 | `--text` #eef0f2 | `--code-bg` #262a30 | 12.62:1 |
+| 步驟編號圓圈 | `--step-text` #0b1622 | `--step-bg` #93c5fd | 10.11:1 |
+| 焦點框（非文字）／頁面底色 | `--focus` #fdba74 | `--bg` #111315 | 11.04:1 |
+| 焦點框（非文字）／卡片 | `--focus` #fdba74 | `--surface` #1a1d21 | 10.03:1 |
+| 焦點框（非文字）／頁尾 | `--focus` #fdba74 | `--surface-2` #202328 | 9.35:1 |
+| 「準備中」虛線框（非文字） | `--line` #8a929d | `--soon-bg` #262a30 | 4.59:1 |
+
+計算方式：WCAG 2.x 相對亮度公式 `(L1 + 0.05) / (L2 + 0.05)`。最後計算日期：2026-12-04。
