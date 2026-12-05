@@ -45,10 +45,13 @@
 ## 技術規則
 
 - 每頁 `<head>` 都有同一行 CSP：
-  `default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'`
+  `default-src 'none'; img-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'`
   - 因為 `style-src 'self'`，**HTML 裡不能寫 `style="..."` 或 `<style>`**，樣式一律寫進 `assets/site.css`。
   - inline SVG 圖示只用 `fill`、`stroke` 等屬性上色（`currentColor`），不要用 `style`。
+  - `default-src 'none'`：沒列出的資源（字型、iframe、fetch、manifest）一律擋掉。本站只需要同源的圖片（favicon、`icon.svg`）與樣式表。要加新種類的資源時，先在這裡補對應的指令，五頁一起改。
+  - 這個網域（`sjjcoder.github.io`）下還有其他專案的子網站，`'self'` 也包含它們，所以不要放寬成 `default-src 'self'`。
 - 每頁都要有：`lang="zh-Hant-TW"`、charset、viewport（不要鎖縮放）、CSP、referrer、title、description、canonical，以及共用的頁首（站名＋四個頁面導覽）與頁尾（非營利一句＋免責一句＋關於／隱私權連結）。改頁首或頁尾時，**五個 HTML 都要一起改**。
+  - 例外：`404.html` 不放 canonical（它已設 `noindex`，錯誤頁不應宣告自己是標準網址）。
 - 字級用 `rem`，`html` 用百分比（桌機 1rem = 18px，手機 17px），尊重使用者的瀏覽器字級設定。全站最小字 0.9rem。
 - 可點的東西至少 44×44px，彼此間距至少 8px；主要按鈕至少 48px 高。
 - 每頁最多一顆 `btn-primary`（易讀標準第 2 節）。工具卡的「打開」按鈕一律用 `btn-secondary`。
@@ -80,10 +83,19 @@ family.json 的 Trascope `url` 目前是空字串，所以網站只顯示「準�
 
 ### Thescope 新版上線時
 
-1. **先確認**新版已做好並實際測過：封鎖或刪除好友（unfollow）後 30 天內，刪除隱私權頁「Thescope 蒐集哪些資料」列出的所有資料與週報。還沒做好就不要填上線日，隱私權頁的承諾會沒有程式支撐。
-2. `privacy.html` 找 `<!-- TODO: 上線日`，把「（上線日待公告）」換成實際日期。
-3. 核對 `guide.html` 的 Thescope 指令（追蹤、我的清單、使用指南、100 字上限）與「大跌」門檻（台股個股單日跌 4% 以上）是否和新版一致。
-4. 核對 `privacy.html` 的處理者（LINE、AWS、Google Gemini、Serper、Tavily）與「用來做什麼」是否和新版一致。
+隱私權頁的 Thescope 段目前分成「現在」與「新版上線後」兩種寫法：現在的版本**沒有**處理封鎖（unfollow），封鎖只會停止收到訊息、資料不會刪除；log 裡還有 LINE userId 原文。新版上線前，頁面必須照實寫現在的做法。
+
+1. **先確認**新版已做好並實際測過，三項都要：
+   - 封鎖或刪除好友（unfollow）後 30 天內，刪除隱私權頁「Thescope 蒐集哪些資料」列出的所有資料，包括 S3 的 `private_report_<userId>.json`。
+   - 在 LINE 聊天室就能刪除全部資料的指令（隱私權頁「怎麼刪除」已寫新版會有）。還沒做的話，先把那一句拿掉。
+   - log 只印雜湊、不印 userId（Thescope 批次八 A 的 `hash_uid`）。
+   還沒做好就不要填上線日，隱私權頁的承諾會沒有程式支撐。
+2. CloudWatch log 保留期：到 AWS 主控台確認五支 Lambda 的 log group「Retention」實際天數（Thescope `DEPLOY.md` 批次八步驟 1 預定 14 天）。**確認後**才把天數寫進「保存多久」的兩處「保存天數確認後，會寫在這裡」；不要先寫預定值。
+3. `privacy.html` 找 `<!-- TODO: 上線日`，把「（上線日待公告）」換成實際日期；同一個提醒框第一句「新版上線日待公告」也一起改。
+4. 把標「現在」、新版已不適用的句子刪掉或改寫：「封鎖 Thescope 也不會自動刪除」「系統執行紀錄裡有 LINE 使用者識別碼」「還沒有不公開的刪除全部資料方法」等；Yahoo Finance 那一項的「新版：超過 16 個字不送出」改成一般敘述。
+5. 新版上線前就封鎖的人，unfollow 事件已經錯過：確認新版是否會清掉他們的資料。不會的話，隱私權頁要照實寫。
+6. 核對 `guide.html` 與 `index.html` 的 Thescope 指令（追蹤／新增／看好、調整、取消、我的清單、選單「使用指南」、100 字上限、8 檔上限、理由由 AI 檢查、半形空格）與「大跌」門檻（台股個股單日跌 4% 以上）是否和新版一致。新版的圖文選單（今日狀態／新增追蹤／我的清單／領取週報／使用說明／更多免費工具）與引導式新增上線後，改寫步驟與「使用指南」的說法。
+7. 核對 `privacy.html` 的處理者（LINE、AWS、Google Gemini、Serper、Tavily、Yahoo Finance、臺灣證券交易所）、各自收到什麼、「用來做什麼」（大跌提醒、週報、重要財經消息、使用次數、系統執行紀錄）是否和新版一致。
 
 ### LifeScope 新版上線時（1,000 次試算改在瀏覽器裡跑）
 

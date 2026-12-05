@@ -192,6 +192,7 @@ kbd,
 
 .cmd {
   white-space: normal;   /* 指令可能較長，窄螢幕要能換行 */
+  word-break: keep-all;  /* 只在空格處換行：「你的理由」不會被拆成「你的／理由」；放不下時 body 的 overflow-wrap 仍會斷開 */
 }
 
 /* ---------- 版面 ---------- */
@@ -369,6 +370,7 @@ section + section {
   line-height: 1.4;
   text-align: center;
   text-decoration: none;
+  word-break: keep-all;    /* 中文按鈕字優先在空格處換行（「好友」不拆成「好／友」） */
   overflow-wrap: anywhere; /* 只放大文字（系統字級 200%）時，長英文字也能斷行，不撐破按鈕 */
 }
 
@@ -760,11 +762,35 @@ section + section {
   .guide-section,
   .tool-card {
     border: 1px solid #000000;
+  }
+
+  /* 分頁：只讓短的區塊不被切開。整段 .guide-section 不可設 break-inside: avoid，
+     「常見問題」大字版超過一頁，會被整塊推到下一頁、留下大片空白或被裁切。 */
+  .tool-card,
+  .tip,
+  .note,
+  .steps > li {
     break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;   /* 標題不要單獨留在頁尾 */
+  }
+
+  /* .btn、.link-list a 是 inline-flex：::after 的網址會變成並排的 flex 項目，把文字擠窄或撐出紙張。
+     允許換行，網址自己佔一行，長網址可在任何位置斷行。 */
+  .btn,
+  .link-list a {
+    flex-wrap: wrap;
   }
 
   a[href^="https"]::after {
     content: "（" attr(href) "）";
+    flex-basis: 100%;
     font-weight: 400;
+    overflow-wrap: anywhere;
   }
 }

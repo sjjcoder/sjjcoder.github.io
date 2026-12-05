@@ -2,7 +2,7 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
@@ -37,7 +37,8 @@
     </div>
 
     <!-- 工具卡的按鈕一律用 btn-secondary：易讀標準 §2「每頁只有一個最主要的按鈕」，四張卡不各放一顆主要按鈕。 -->
-    <ul class="tool-grid" aria-label="四個工具">
+    <!-- role="list"：CSS 用了 list-style: none，Safari／VoiceOver 會拿掉清單角色，aria-label 也跟著失效。 -->
+    <ul class="tool-grid" role="list" aria-label="四個工具">
 
       <!-- 1. 幸運草記帳（family.json: recscope） -->
       <li>
@@ -73,7 +74,9 @@
         </article>
       </li>
 
-      <!-- 3. Thescope 投資紀律提醒（family.json: thescope） -->
+      <!-- 3. Thescope 投資紀律提醒（family.json: thescope）
+           步驟 2 必須是「一則訊息」：分兩則送（先「追蹤 代號」再「追蹤 代號 理由」）第二則會被拒絕（已在清單中）。
+           空格細節（半形／全形）、調整、取消、8 檔上限都寫在 guide.html；新版（批次 B、C）上線若指令改變，兩邊一起改。 -->
       <li>
         <article class="tool-card" aria-labelledby="card-thescope">
           <p class="tool-kind">LINE 官方帳號</p>
@@ -83,10 +86,10 @@
           <h3>三步驟開始</h3>
           <ol class="steps" role="list">
             <li>點下方按鈕打開 LINE，按「加入」成為好友。</li>
-            <li>在聊天室輸入「追蹤」，按一下空白鍵，再打股票代號。</li>
-            <li>代號後面再按一下空白鍵，寫下你當初買的理由。</li>
+            <li>在聊天室打 <span class="cmd">追蹤 股票代號 你的理由</span>，中間各空一格。</li>
+            <li>按傳送，看到「建檔成功」就完成了。理由可以不寫。</li>
           </ol>
-          <p class="tool-action"><a class="btn btn-secondary" href="https://line.me/R/ti/p/@534silxe" rel="noopener">加入 LINE 好友</a></p>
+          <p class="tool-action"><a class="btn btn-secondary" href="https://line.me/R/ti/p/@534silxe" rel="noopener">加入 Thescope LINE 好友</a></p>
         </article>
       </li>
 

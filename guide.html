@@ -2,7 +2,7 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
@@ -102,8 +102,14 @@
       </div>
     </section>
 
-    <!-- Thescope：指令對照目前的 LINE 機器人（追蹤、我的清單、使用指南）。新版上線若指令改變，這裡要一起改。
-         「大跌」的說明對照 Thescope 每日監控的門檻（台股個股單日跌 4% 以上）；門檻改了，這裡也要改。 -->
+    <!-- Thescope：指令對照目前的 LINE 機器人（Webhook-Receiver）：
+         追蹤（也認「新增」「看好」）、調整、取消、我的清單、選單「使用指南」；最多 8 檔；理由 100 字以內，先由 AI 檢查；
+         代號和理由之間只認半形空格（全形空格會被當成代號的一部分而查不到）。
+         一定要寫成「一則訊息」：先送「追蹤 代號」再送「追蹤 代號 理由」，第二則會因為已在清單中被拒絕。
+         新版（批次 B、C）上線時要一起改：選單會改成「今日狀態／新增追蹤／我的清單／領取週報／使用說明／更多免費工具」，
+         並加上引導式新增與「今日狀態」查詢；代號超過 16 個字會回「代號太長」。
+         「大跌」的說明對照 Thescope 每日監控的門檻（台股個股單日跌 4% 以上）；門檻改了，這裡也要改。
+         「重要財經消息」對照 Event-Shield（美國 CPI、非農就業、FOMC、台灣央行理監事會），推給所有好友。 -->
     <section class="guide-section" id="thescope" aria-labelledby="thescope-title">
       <h2 class="section-title" id="thescope-title">
         <svg class="icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8 H39 A5 5 0 0 1 44 13 V29 A5 5 0 0 1 39 34 H23 L13 42 V34 H9 A5 5 0 0 1 4 29 V13 A5 5 0 0 1 9 8 Z"/><path d="M24 14 V23"/><path d="M24 28 V28.5"/></svg>
@@ -113,28 +119,50 @@
       <ol class="steps" role="list">
         <li>
           按下面的按鈕。手機會打開 LINE。
-          <span class="btn-row"><a class="btn btn-secondary" href="https://line.me/R/ti/p/@534silxe" rel="noopener">加入 LINE 好友</a></span>
+          <span class="btn-row"><a class="btn btn-secondary" href="https://line.me/R/ti/p/@534silxe" rel="noopener">加入 Thescope LINE 好友</a></span>
         </li>
         <li>按「加入」，把 Thescope 加為好友。</li>
         <li>
-          在聊天室輸入「追蹤」，按一下空白鍵（空一格），再輸入股票代號。
-          <br>台股打數字代號，美股打英文代號。
-          <br>寫法：<span class="cmd">追蹤 股票代號</span>
-        </li>
-        <li>
-          想記下理由，就在代號後面再按一下空白鍵，寫下理由。理由要在 100 字以內。
+          在聊天室打下面這一則訊息，再按傳送。
           <br>寫法：<span class="cmd">追蹤 股票代號 你的理由</span>
+          <br>「追蹤」、代號、理由之間，各空一格。
+          <br>理由可以不寫，只打 <span class="cmd">追蹤 股票代號</span> 也可以。
         </li>
-        <li>這樣就完成了。之後只要一天內跌得比較多（例如台股個股一天跌 4% 以上），它會傳訊息提醒你。每週也會收到一份週報（每週報告）。</li>
+        <li>看到回覆「建檔成功」，就完成了。</li>
       </ol>
       <div class="tip">
+        <p><strong>打字時要注意：</strong></p>
         <ul>
-          <li>想看你追蹤了哪些：輸入「我的清單」。</li>
-          <li>想看完整說明：點聊天室下方選單的「使用指南」。</li>
-          <li>用電腦按上面的「加入 LINE 好友」按鈕，畫面會出現 QR 碼（方形條碼）。請用手機的 LINE 掃描，就能加入好友。</li>
+          <li>台股打數字代號，美股打英文代號。</li>
+          <li>空一格要用一般的空格（半形空格）。</li>
+          <li>有些中文輸入法會打出比較寬的空格（全形空格），它會看不懂。</li>
+          <li>回覆說「找不到」時，先檢查代號，再換成英文鍵盤（ABC）打空格試試。</li>
+          <li>理由要在 100 字以內，會先由 AI 檢查。</li>
+          <li>只看線圖、聽別人推薦，或和公司業務無關的理由，不會通過。</li>
+          <li>沒通過時，它會說明原因。可以改寫理由，或不寫理由。</li>
+          <li>最多可以追蹤 8 檔。</li>
         </ul>
       </div>
-      <p>Thescope 不會告訴你要買或要賣。它只提醒你回頭看自己當初的理由。</p>
+
+      <h3>它會傳哪些訊息給你</h3>
+      <ul>
+        <li>大跌提醒：一天內跌得比較多時（例如台股個股一天跌 4% 以上）。</li>
+        <li>週報（每週報告）：每週一份。</li>
+        <li>重要財經消息：美國和台灣央行的利率決定、美國物價和就業數據公布後，傳一則整理。沒有追蹤股票也會收到。</li>
+      </ul>
+      <p>這些都是 Thescope 自動傳的，不是廣告，也不會要你付錢。</p>
+
+      <div class="tip">
+        <p><strong>其他常用指令：</strong></p>
+        <ul>
+          <li>想改理由：輸入 <span class="cmd">調整 股票代號 新的理由</span></li>
+          <li>不想追蹤了：輸入 <span class="cmd">取消 股票代號</span></li>
+          <li>想看你追蹤了哪些：輸入 <span class="cmd">我的清單</span></li>
+          <li>想看完整說明：點聊天室下方選單的「使用指南」。</li>
+          <li>用電腦的話，按上面的「加入 Thescope LINE 好友」按鈕。畫面會出現 QR 碼（方形條碼），請用手機的 LINE 掃描，就能加入好友。</li>
+        </ul>
+      </div>
+      <p>Thescope 不會告訴你要買或要賣。它只整理資料，提醒你回頭看自己當初的理由。</p>
     </section>
 
     <section class="guide-section" id="trascope" aria-labelledby="trascope-title">
