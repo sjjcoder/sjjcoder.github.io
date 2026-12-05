@@ -45,32 +45,66 @@
       </ul>
     </nav>
 
-    <!-- 幸運草記帳：按鈕名稱對照 Recscope 畫面（建立帳號、建立帳本、邀請帳號、接受邀請、記一筆、記下這一筆、分帳與還款、體驗看看） -->
+    <!-- 幸運草記帳：按鈕與欄位名稱對照 Recscope 線上版（main）畫面：
+         還沒有帳號？建立帳號、個人帳號（3～32 個英數字，第一個字要是英文或數字）、個人密碼（至少 12 字）、再次輸入密碼、
+         安全驗證（Cloudflare Turnstile，通過後按鈕才按得下去）、建立帳號；
+         我的帳本 →「建立帳本」只打開視窗 → 帳本名稱、你的帳本暱稱、安全驗證 → 再按一次「建立帳本」；
+         邀請帳號 → 對方的個人帳號 → 發出邀請（帳號不存在也一樣顯示「已送出」）；接受邀請前要填「在這本帳本的暱稱」；
+         記一筆 → 這一筆多少錢？、記下這一筆（必填，和送出按鈕同名）、誰付款？、這筆需要分帳（預設關；不打開就不算進分帳）→ 記下這一筆；
+         分帳與還款；體驗看看（重新整理會回到範例資料）。
+         手機版（寬度 740px 以下）：「記一筆」按鈕隱藏，換成右下角沒有文字的「＋」；下方導覽列是「帳本／分帳／統計／成員」；
+         登入表單在大插圖下方，要往下捲。Recscope 改了這些名稱，這裡和 index.html 的卡片一起改。 -->
     <section class="guide-section" id="recscope" aria-labelledby="recscope-title">
       <h2 class="section-title" id="recscope-title">
         <svg class="icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="17" r="7"/><circle cx="31" cy="17" r="7"/><circle cx="17" cy="31" r="7"/><circle cx="31" cy="31" r="7"/><path d="M27 28 Q33 38 42 44"/></svg>
         <span class="title-text">幸運草記帳</span>
       </h2>
       <p><strong>可以做什麼：</strong>親友一起記帳，自動算出誰該還誰多少。</p>
+      <h3>第一次用：建立帳號</h3>
       <ol class="steps" role="list">
         <li>
           按下面的按鈕，打開幸運草記帳。
           <span class="btn-row"><a class="btn btn-secondary" href="https://recscope.vercel.app/" rel="noopener">打開幸運草記帳</a></span>
         </li>
-        <li>第一次用，按「還沒有帳號？建立帳號」。</li>
-        <li>自己取一個帳號名稱和密碼，再按「建立帳號」。不用填 Email。</li>
-        <li>填上帳本名稱（例如「家庭開銷」）和你的暱稱，按「建立帳本」。建立的人就是房主（管理帳本的人）。</li>
-        <li>找到「邀請帳號」，輸入家人的帳號名稱。家人登入後，在「我的帳本」按「接受邀請」。</li>
-        <li>按「記一筆」，填金額和誰付款，再按「記下這一筆」。</li>
-        <li>到「分帳與還款」，就能看到誰該還誰多少。</li>
+        <li>按「還沒有帳號？建立帳號」。用手機的話，要往下捲一點才看得到。</li>
+        <li>取一個帳號名稱，用英文字母或數字，至少 3 個字。</li>
+        <li>密碼至少 12 個字，要打兩次。不用填 Email。</li>
+        <li>如果出現確認你是真人的方框，點一下方框。再按「建立帳號」。</li>
+      </ol>
+      <h3>建立帳本，邀請家人</h3>
+      <ol class="steps" role="list">
+        <li>按「建立帳本」，填帳本名稱（例如「家庭開銷」）和你的暱稱。</li>
+        <li>出現確認方框時也點一下，再按一次「建立帳本」。建立的人就是房主（管理帳本的人）。</li>
+        <li>請家人也照上面的步驟建立帳號，把帳號名稱告訴你。</li>
+        <li>在帳本裡按「邀請帳號」，輸入家人的帳號，再按「發出邀請」。</li>
+        <li>家人登入後，在「我的帳本」填暱稱，再按「接受邀請」。</li>
+      </ol>
+      <h3>記一筆，看誰該還誰</h3>
+      <ol class="steps" role="list">
+        <li>按「記一筆」。用手機的話，是右下角的「＋」按鈕。</li>
+        <li>填金額，在「記下這一筆」那一格寫這筆是什麼（例如晚餐），再選誰付款。</li>
+        <li>打開「這筆需要分帳」，再按最下面的「記下這一筆」。</li>
+        <li>到「分帳與還款」，就能看到誰該還誰多少。手機下方的按鈕叫「分帳」。</li>
       </ol>
       <div class="tip">
-        <p><strong>只想先看看？</strong>在第一頁按「體驗看看」，可以用範例帳本試玩。重新整理（重新載入網頁）後就會清空。</p>
-        <p>帳號和密碼請自己記好。</p>
+        <p><strong>只想先看看？</strong>在第一頁按「體驗看看」，可以用範例帳本試玩。重新整理（重新載入網頁）後，你改的內容會消失，回到原本的範例。</p>
+        <p>沒打開「這筆需要分帳」的帳，不會算進誰該還誰。</p>
+        <p>帳號打錯時，畫面一樣會說邀請「已送出」。家人沒看到邀請，請再確認帳號。</p>
+        <p>帳號和密碼請自己記好。因為沒有 Email，忘記了沒辦法找回。</p>
       </div>
     </section>
 
-    <!-- LifeScope：按鈕名稱對照 LifeScope 畫面（免費開始沙盤推演、蒙地卡羅壓測、退休提領期、執行 1,000 次蒙地卡羅模擬） -->
+    <!-- LifeScope：按鈕與欄位名稱對照 LifeScope 線上版（main）畫面：
+         免費開始沙盤推演、現有資產（在上方「全局基礎參數」）、月收入／月支出／月投資額（複利試算面板）、
+         蒙地卡羅壓測、退休提領期、執行 1,000 次蒙地卡羅模擬。
+         LifeScope 的 feat/scope-family-a11y 分支（lib/labels.ts，尚未部署）已改名，上線當天這裡、index.html 的 LifeScope 卡、
+         下面的隱私段落要一起改：
+           免費開始沙盤推演 → 開始試算
+           蒙地卡羅壓測 → 1,000 種未來試算
+           退休提領期 → 退休花用期
+           執行 1,000 次蒙地卡羅模擬 → 開始 1,000 種未來試算
+           （全局基礎參數 → 基本設定；本頁沒寫這個名稱。現有資產、月收入、月支出、月投資額沒改名。）
+         順序：LifeScope 上線前不要先改這裡；LifeScope 一上線，同一天換掉這些名稱。 -->
     <section class="guide-section" id="lifescope" aria-labelledby="lifescope-title">
       <h2 class="section-title" id="lifescope-title">
         <svg class="icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6 V42 H42"/><path d="M12 34 L20 26 L27 30 L40 14"/><path d="M32 14 H40 V22"/></svg>
@@ -83,7 +117,7 @@
           <span class="btn-row"><a class="btn btn-secondary" href="https://lifescope-three.vercel.app/" rel="noopener">打開 LifeScope</a></span>
         </li>
         <li>按「免費開始沙盤推演」。沙盤推演就是「先試算看看」。</li>
-        <li>填入你現在的數字：每月收入、每月支出、現有存款、每月投資金額。</li>
+        <li>先在上方填「現有資產」，再往下填「月收入」「月支出」「月投資額」。</li>
         <li>看圖表。它會畫出你的錢未來大概怎麼變化。</li>
       </ol>
       <div class="tip">
@@ -91,7 +125,7 @@
         <p>它可以做 1,000 種未來試算（蒙地卡羅），告訴你錢提早用完的機率。照下面做：</p>
         <ol class="steps" role="list">
           <li>點「蒙地卡羅壓測」。</li>
-          <li>選「退休提領期」。</li>
+          <li>選「退休提領期」。還沒退休的人，要把上方的「現有資產」改成預計退休時的金額。</li>
           <li>按「執行 1,000 次蒙地卡羅模擬」。</li>
         </ol>
       </div>
@@ -109,7 +143,13 @@
          新版（批次 B、C）上線時要一起改：選單會改成「今日狀態／新增追蹤／我的清單／領取週報／使用說明／更多免費工具」，
          並加上引導式新增與「今日狀態」查詢；代號超過 16 個字會回「代號太長」。
          「大跌」的說明對照 Thescope 每日監控的門檻（台股個股單日跌 4% 以上）；門檻改了，這裡也要改。
-         「重要財經消息」對照 Event-Shield（美國 CPI、非農就業、FOMC、台灣央行理監事會），推給所有好友。 -->
+         「重要財經消息」對照 Event-Shield（美國 CPI、非農就業、FOMC、台灣央行理監事會），推給所有好友。
+         週報只推給至少有 1 檔自選的人（Cache-Generator）。
+         QQQ、006208、BTC-USD 是內建大盤：「追蹤」這三個會回「系統預設大盤」說明，不會建檔、不會回「建檔成功」。
+         理由通過後，回覆顯示的是 AI 整理後的文字；不寫理由時由 AI 自動寫一段（或套用別人已生成的公版文字）。
+         選單 C 格「升級專屬版」只回覆「全部免費」。批次 C 上線、選單改掉後，刪掉 tip 裡「升級專屬版」那一句，也把「使用指南」改成新選單的「使用說明」。
+         加好友：網頁按鈕文字是「加入好友」（桌機 curl 確認）；App 內按鈕文字、加好友後要按「聊天」，都還沒在手機上實測，實測後照畫面修正。
+         README 規則：不舉具名股票當例子，所以寫法下面不放「追蹤 某代號」的範例，改寫「要換成自己的代號」。 -->
     <section class="guide-section" id="thescope" aria-labelledby="thescope-title">
       <h2 class="section-title" id="thescope-title">
         <svg class="icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8 H39 A5 5 0 0 1 44 13 V29 A5 5 0 0 1 39 34 H23 L13 42 V34 H9 A5 5 0 0 1 4 29 V13 A5 5 0 0 1 9 8 Z"/><path d="M24 14 V23"/><path d="M24 28 V28.5"/></svg>
@@ -120,13 +160,16 @@
         <li>
           按下面的按鈕。手機會打開 LINE。
           <span class="btn-row"><a class="btn btn-secondary" href="https://line.me/R/ti/p/@534silxe" rel="noopener">加入 Thescope LINE 好友</a></span>
+          用電腦的話，畫面會出現 QR 碼（方形條碼），請用手機的 LINE 掃描。
         </li>
-        <li>按「加入」，把 Thescope 加為好友。</li>
+        <li>按「加入好友」，把 Thescope 加為好友。</li>
+        <li>加入後，按「聊天」打開聊天室。</li>
         <li>
           在聊天室打下面這一則訊息，再按傳送。
           <br>寫法：<span class="cmd">追蹤 股票代號 你的理由</span>
+          <br>「股票代號」和「你的理由」要換成你自己的，不要照打這幾個字。
           <br>「追蹤」、代號、理由之間，各空一格。
-          <br>理由可以不寫，只打 <span class="cmd">追蹤 股票代號</span> 也可以。
+          <br>理由可以不寫，只打「追蹤」和代號也可以。
         </li>
         <li>看到回覆「建檔成功」，就完成了。</li>
       </ol>
@@ -140,14 +183,16 @@
           <li>理由要在 100 字以內，會先由 AI 檢查。</li>
           <li>只看線圖、聽別人推薦，或和公司業務無關的理由，不會通過。</li>
           <li>沒通過時，它會說明原因。可以改寫理由，或不寫理由。</li>
+          <li>通過後，它會把你的理由整理成一段比較正式的話。沒寫理由時，它會自動寫一段。</li>
           <li>最多可以追蹤 8 檔。</li>
+          <li>QQQ、006208、比特幣已經內建在週報裡，不用追蹤。打這三個，它會回覆說明，不會建檔。</li>
         </ul>
       </div>
 
       <h3>它會傳哪些訊息給你</h3>
       <ul>
         <li>大跌提醒：一天內跌得比較多時（例如台股個股一天跌 4% 以上）。</li>
-        <li>週報（每週報告）：每週一份。</li>
+        <li>週報（每週報告）：有追蹤股票時，每週一份。</li>
         <li>重要財經消息：美國和台灣央行的利率決定、美國物價和就業數據公布後，傳一則整理。沒有追蹤股票也會收到。</li>
       </ul>
       <p>這些都是 Thescope 自動傳的，不是廣告，也不會要你付錢。</p>
@@ -159,8 +204,8 @@
           <li>不想追蹤了：輸入 <span class="cmd">取消 股票代號</span></li>
           <li>想看你追蹤了哪些：輸入 <span class="cmd">我的清單</span></li>
           <li>想看完整說明：點聊天室下方選單的「使用指南」。</li>
-          <li>用電腦的話，按上面的「加入 Thescope LINE 好友」按鈕。畫面會出現 QR 碼（方形條碼），請用手機的 LINE 掃描，就能加入好友。</li>
         </ul>
+        <p>選單上的「升級專屬版」不用錢，按了只會告訴你全部免費。</p>
       </div>
       <p>Thescope 不會告訴你要買或要賣。它只整理資料，提醒你回頭看自己當初的理由。</p>
     </section>
@@ -189,7 +234,7 @@
         <li>這個網站：本身不收集資料。放網站的 GitHub 可能會留下連線紀錄。</li>
         <li>幸運草記帳：帳號和帳本存在雲端，親友才能一起看。</li>
         <li>LifeScope：一般試算的數字只留在你的手機或電腦。</li>
-        <li>Thescope：會記下你追蹤的股票和理由，才能提醒你。</li>
+        <li>Thescope：會記下你追蹤的股票和理由的摘要，才能提醒你。封鎖後收不到訊息，但資料不會刪除。要刪掉清單，請在封鎖前打 <span class="cmd">取消 股票代號</span>。</li>
       </ul>
       <ul class="link-list">
         <li><a href="privacy.html">看完整的隱私權說明</a></li>
