@@ -17,10 +17,10 @@
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="site-name" href="index.html"><img src="assets/icon.svg" alt="" width="32" height="32">Scope 免費小工具</a>
+    <a class="site-name" href="./"><img src="assets/icon.svg" alt="" width="32" height="32">Scope 免費小工具</a>
     <nav aria-label="網站導覽">
       <ul class="nav-list">
-        <li><a href="index.html">首頁</a></li>
+        <li><a href="./">首頁</a></li>
         <li><a href="guide.html" aria-current="page">使用說明</a></li>
         <li><a href="privacy.html">隱私權</a></li>
         <li><a href="about.html">關於</a></li>
@@ -140,8 +140,13 @@
          追蹤（也認「新增」「看好」）、調整、取消、我的清單、選單「使用指南」；最多 8 檔；理由 100 字以內，先由 AI 檢查；
          代號和理由之間只認半形空格（全形空格會被當成代號的一部分而查不到）。
          一定要寫成「一則訊息」：先送「追蹤 代號」再送「追蹤 代號 理由」，第二則會因為已在清單中被拒絕。
-         新版（批次 B、C）上線時要一起改：選單會改成「今日狀態／新增追蹤／我的清單／領取週報／使用說明／更多免費工具」，
-         並加上引導式新增與「今日狀態」查詢；代號超過 16 個字會回「代號太長」。
+         這一段刻意照「現在」線上的舊版寫，並加了「正在改版」提醒（寫法和 privacy.html 的提醒框一致）。
+         新版上線、六格圖文選單換上的同一天，照 README「Thescope 新版上線時」第 6 項整段改寫，並拿掉提醒框；
+         新版說明的草稿放在私人筆記，不放進這個公開的 repo。
+         新版的改變（摘要）：選單改成「今日狀態／新增追蹤／我的清單／領取週報／使用說明／更多免費工具」、引導式新增、
+         週報與事件盾只存不推、重大才主動傳、全形空格可用、代號超過 16 個字會回「代號太長」、「刪除我的資料」。
+         代號格式（舊版也一樣）：Yahoo 交易所白名單含 CCC（加密貨幣）；台股 ETF 代號可能帶英文字母（例如尾碼 L）。
+         內建三檔（舊版也一樣）：Daily-Monitor 會把它們補進每位有自選的用戶一起檢查大跌，Cache-Generator 放進週報。
          「大跌」的說明對照 Thescope 每日監控的門檻（台股個股單日跌 4% 以上）；門檻改了，這裡也要改。
          「重要財經消息」對照 Event-Shield（美國 CPI、非農就業、FOMC、台灣央行理監事會），推給所有好友。
          週報只推給至少有 1 檔自選的人（Cache-Generator）。
@@ -155,6 +160,10 @@
         <svg class="icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8 H39 A5 5 0 0 1 44 13 V29 A5 5 0 0 1 39 34 H23 L13 42 V34 H9 A5 5 0 0 1 4 29 V13 A5 5 0 0 1 9 8 Z"/><path d="M24 14 V23"/><path d="M24 28 V28.5"/></svg>
         <span class="title-text">Thescope 投資紀律提醒</span>
       </h2>
+      <div class="note">
+        <p><strong>Thescope 正在改版。新版上線日待公告。</strong></p>
+        <p>下面寫的是現在的用法。新版上線後，選單和步驟會改變，這裡也會更新。</p>
+      </div>
       <p><strong>可以做什麼：</strong>記下你當初買的理由，大跌時提醒你回頭看。它不給買賣建議。</p>
       <ol class="steps" role="list">
         <li>
@@ -176,7 +185,7 @@
       <div class="tip">
         <p><strong>打字時要注意：</strong></p>
         <ul>
-          <li>台股打數字代號，美股打英文代號。</li>
+          <li>台股打數字代號（有些 ETF 最後有英文字母），美股打英文代號。加密貨幣也可以追蹤。</li>
           <li>空一格要用一般的空格（半形空格）。</li>
           <li>有些中文輸入法會打出比較寬的空格（全形空格），它會看不懂。</li>
           <li>回覆說「找不到」時，先檢查代號，再換成英文鍵盤（ABC）打空格試試。</li>
@@ -185,7 +194,7 @@
           <li>沒通過時，它會說明原因。可以改寫理由，或不寫理由。</li>
           <li>通過後，它會把你的理由整理成一段比較正式的話。沒寫理由時，它會自動寫一段。</li>
           <li>最多可以追蹤 8 檔。</li>
-          <li>QQQ、006208、比特幣已經內建在週報裡，不用追蹤。打這三個，它會回覆說明，不會建檔。</li>
+          <li>QQQ、006208、比特幣已經內建在週報和大跌提醒裡，不用追蹤。打這三個，它會回覆說明，不會建檔。</li>
         </ul>
       </div>
 

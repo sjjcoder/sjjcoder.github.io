@@ -732,25 +732,37 @@ section + section {
 /* ---------- 列印（例如把使用說明印給家人） ---------- */
 
 @media print {
+  /* 會印出來的文字、底色、框線色票都要在這裡重設：電腦是深色模式時，沒重設的會沿用深色值，
+     例如「準備中」淺黃字印在白紙上幾乎看不見、勾選列印背景時指令框變成黑底黑字。
+     沒重設的只有列印時用不到的（滑過、焦點、導覽列目前頁面）和裝飾用的 --line-soft。 */
   :root {
     --bg: #ffffff;
     --surface: #ffffff;
     --surface-2: #ffffff;
     --text: #000000;
     --text-2: #000000;
+    --line: #000000;
     --link: #000000;
     --primary-bg: #ffffff;
     --primary-text: #000000;
+    --badge-bg: #ffffff;
+    --badge-text: #000000;
     --step-bg: #ffffff;
     --step-text: #000000;
     --note-bg: #ffffff;
+    --note-line: #000000;
     --soon-bg: #ffffff;
     --soon-text: #000000;
+    --code-bg: #ffffff;
   }
 
   .btn,
   .steps > li::before {
     border: 2px solid #000000;
+  }
+
+  .badge {
+    border: 1px solid #000000;
   }
 
   .skip-link,
