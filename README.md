@@ -115,9 +115,11 @@ family.json 的 Trascope `url` 目前是空字串，所以網站只顯示「準�
 
 ### LifeScope 新版上線時（1,000 次試算改在瀏覽器裡跑）
 
-1. `privacy.html` 的 LifeScope 段：找「同步：LifeScope」註解，把「數字會送到雲端計算」那一項改成「也在你的手機或電腦裡完成，不會上傳」。
-2. `guide.html` 的 LifeScope 段：同一個註解下的兩段一起改。
-3. 按鈕改名（LifeScope `feat/scope-family-a11y` 分支的 `lib/labels.ts`）：`guide.html` 與 `index.html` 的 LifeScope 段同一天換掉——免費開始沙盤推演 → 開始試算、蒙地卡羅壓測 → 1,000 種未來試算、退休提領期 → 退休花用期、執行 1,000 次蒙地卡羅模擬 → 開始 1,000 種未來試算。完整對照在 `guide.html` 的 LifeScope 註解。LifeScope 上線前不要先改。
+已在 2026-12 LifeScope 新版上線當天完成：隱私權頁、使用說明的「不會上傳」，以及下面的按鈕改名。以後 LifeScope 再改按鈕名稱，照 `guide.html` 的 LifeScope 註解，`guide.html` 與 `index.html` 一起改。
+
+1. `privacy.html` 的 LifeScope 段：「數字會送到雲端計算」那一項已改成「也在你的手機或電腦裡完成，不會上傳」。
+2. `guide.html` 的 LifeScope 段：「你的數字會上傳嗎？」已改成全部在本機計算。
+3. 按鈕改名（LifeScope `lib/labels.ts`）：`guide.html` 與 `index.html` 的 LifeScope 段已換掉——免費開始沙盤推演 → 開始試算、蒙地卡羅壓測 → 1,000 種未來試算、退休提領期 → 退休花用期、執行 1,000 次蒙地卡羅模擬 → 開始 1,000 種未來試算。完整對照在 `guide.html` 的 LifeScope 註解。
 
 ## 本機預覽
 

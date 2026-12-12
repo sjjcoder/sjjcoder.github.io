@@ -94,17 +94,12 @@
       </div>
     </section>
 
-    <!-- LifeScope：按鈕與欄位名稱對照 LifeScope 線上版（main）畫面：
-         免費開始沙盤推演、現有資產（在上方「全局基礎參數」）、月收入／月支出／月投資額（複利試算面板）、
-         蒙地卡羅壓測、退休提領期、執行 1,000 次蒙地卡羅模擬。
-         LifeScope 的 feat/scope-family-a11y 分支（lib/labels.ts，尚未部署）已改名，上線當天這裡、index.html 的 LifeScope 卡、
-         下面的隱私段落要一起改：
-           免費開始沙盤推演 → 開始試算
-           蒙地卡羅壓測 → 1,000 種未來試算
-           退休提領期 → 退休花用期
-           執行 1,000 次蒙地卡羅模擬 → 開始 1,000 種未來試算
-           （全局基礎參數 → 基本設定；本頁沒寫這個名稱。現有資產、月收入、月支出、月投資額沒改名。）
-         順序：LifeScope 上線前不要先改這裡；LifeScope 一上線，同一天換掉這些名稱。 -->
+    <!-- LifeScope：按鈕與欄位名稱對照 LifeScope 的 lib/labels.ts（2026-12 新版）：
+         開始試算（START_BUTTON_LABEL）、基本設定（SHARED_SETTINGS_LABEL，現有資產在這裡）、
+         月投資額／月支出（「現況與收支設定」面板；月收入只是記錄，不影響結果，所以這裡不寫）、
+         1,000 種未來試算（TAB_LABELS.mc）、退休花用期（PHASE_LABELS.decumulation）、
+         開始 1,000 種未來試算（MC_RUN_BUTTON_LABEL）。
+         新版的試算全部在瀏覽器裡跑，不呼叫雲端。LifeScope 改名時，這裡、index.html 的 LifeScope 卡一起改。 -->
     <section class="guide-section" id="lifescope" aria-labelledby="lifescope-title">
       <h2 class="section-title" id="lifescope-title">
         <svg class="icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6 V42 H42"/><path d="M12 34 L20 26 L27 30 L40 14"/><path d="M32 14 H40 V22"/></svg>
@@ -116,23 +111,21 @@
           按下面的按鈕，打開 LifeScope。
           <span class="btn-row"><a class="btn btn-secondary" href="https://lifescope-three.vercel.app/" rel="noopener">打開 LifeScope</a></span>
         </li>
-        <li>按「免費開始沙盤推演」。沙盤推演就是「先試算看看」。</li>
-        <li>先在上方填「現有資產」，再往下填「月收入」「月支出」「月投資額」。</li>
+        <li>按「開始試算」。</li>
+        <li>先在上方「基本設定」填「現有資產」，再往下填「月投資額」和「月支出」。</li>
         <li>看圖表。它會畫出你的錢未來大概怎麼變化。</li>
       </ol>
       <div class="tip">
         <p><strong>想知道錢會不會提早用完？</strong></p>
-        <p>它可以做 1,000 種未來試算（蒙地卡羅），告訴你錢提早用完的機率。照下面做：</p>
+        <p>它可以做 1,000 種未來試算，告訴你錢提早用完的機率。照下面做：</p>
         <ol class="steps" role="list">
-          <li>點「蒙地卡羅壓測」。</li>
-          <li>選「退休提領期」。還沒退休的人，要把上方的「現有資產」改成預計退休時的金額。</li>
-          <li>按「執行 1,000 次蒙地卡羅模擬」。</li>
+          <li>點「1,000 種未來試算」。</li>
+          <li>選「退休花用期」。還沒退休的人，要把上方的「現有資產」改成預計退休時的金額。</li>
+          <li>按「開始 1,000 種未來試算」。</li>
         </ol>
       </div>
       <div class="tip">
-        <!-- 同步：LifeScope 改成在瀏覽器裡跑 1,000 次試算的新版上線後，這段改成「全部在你的手機或電腦裡計算，不會上傳」；privacy.html 的 LifeScope 段一起改。 -->
-        <p><strong>你的數字會上傳嗎？</strong>一般試算都在你的手機或電腦裡完成，不會上傳。</p>
-        <p>按「執行 1,000 次蒙地卡羅模擬」時，數字會送到雲端計算。送出的資料不含姓名或帳號，計算程式也不記錄你的數字。</p>
+        <p><strong>你的數字會上傳嗎？</strong>不會。全部在你的手機或電腦裡計算，不會上傳。</p>
       </div>
     </section>
 
@@ -242,7 +235,7 @@
       <ul>
         <li>這個網站：本身不收集資料。放網站的 GitHub 可能會留下連線紀錄。</li>
         <li>幸運草記帳：帳號和帳本存在雲端，親友才能一起看。</li>
-        <li>LifeScope：一般試算的數字只留在你的手機或電腦。</li>
+        <li>LifeScope：所有試算的數字都只留在你的手機或電腦。</li>
         <li>Thescope：會記下你追蹤的股票和理由的摘要，才能提醒你。封鎖後收不到訊息，但資料不會刪除。要刪掉清單，請在封鎖前打 <span class="cmd">取消 股票代號</span>。</li>
       </ul>
       <ul class="link-list">
